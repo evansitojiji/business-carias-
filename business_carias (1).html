@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Carias - Calculadora</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #007BFF, #00C6FF);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #fff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 400px;
+      animation: fadeIn 0.7s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    h2 {
+      margin-bottom: 20px;
+      color: #007BFF;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+      color: #333;
+    }
+    input {
+      margin: 10px 0;
+      padding: 12px;
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 16px;
+      outline: none;
+      transition: 0.3s;
+    }
+    input:focus {
+      border-color: #007BFF;
+      box-shadow: 0 0 8px rgba(0,123,255,0.3);
+    }
+    button {
+      margin-top: 15px;
+      padding: 12px;
+      width: 100%;
+      background: #007BFF;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .resultado {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 16px;
+      text-align: left;
+      color: #333;
+    }
+    .resultado span {
+      display: block;
+      margin: 5px 0;
+    }
+    .total {
+      margin-top: 10px;
+      font-size: 18px;
+      color: #007BFF;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>💼 Business Carias</h2>
+    <label for="precio">Precio en USD ($):</label>
+    <input type="number" id="precio" placeholder="Ej: 50">
+    
+    <label for="peso">Peso (en libras):</label>
+    <input type="number" id="peso" placeholder="Ej: 1.5" step="0.01">
+    
+    <button onclick="calcular()">Calcular</button>
+    
+    <div class="resultado" id="resultado"></div>
+  </div>
+
+  <script>
+    function calcular() {
+      let precioUSD = parseFloat(document.getElementById("precio").value);
+      let peso = parseFloat(document.getElementById("peso").value);
+
+      if (isNaN(precioUSD) || isNaN(peso)) {
+        document.getElementById("resultado").innerHTML = "⚠️ Ingresa valores válidos.";
+        return;
+      }
+
+      // Tasa fija de cambio
+      let tasaCambio = 26.40;
+
+      // Precio base en Lempiras
+      let precioBase = precioUSD * tasaCambio;
+
+      // Comisión (25%)
+      let comision = precioBase * 0.25;
+
+      // Impuesto (7.5%)
+      let impuesto = precioBase * 0.075;
+
+      // Envío según peso
+      let envio = (peso >= 1) ? peso * 150 : 100;
+
+      // Total
+      let total = precioBase + comision + impuesto + envio;
+
+      document.getElementById("resultado").innerHTML = `
+        <span>💵 Precio inicial: L ${precioBase.toFixed(2)}</span>
+        <span>📈 Comisión (25%): L ${comision.toFixed(2)}</span>
+        <span>💰 Impuesto (7.5%): L ${impuesto.toFixed(2)}</span>
+        <span>📦 Envío: L ${envio.toFixed(2)}</span>
+        <hr>
+        <span class="total">🔹 Total a pagar: L ${total.toFixed(2)}</span>
+      `;
+    }
+  </script>
+</body>
+</html>
